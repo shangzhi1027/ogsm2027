@@ -1,0 +1,25 @@
+services:
+  ogsmt:
+    build:
+      context: .
+      args:
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-false}
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+        VITE_ALLOW_REGISTRATION: ${OGSMT_ALLOW_REGISTRATION:-false}
+    image: ogsmt-platform:0.3.0
+    container_name: ogsmt-platform
+    restart: unless-stopped
+    ports:
+      - "${OGSMT_BIND_ADDRESS:-127.0.0.1}:${PORT:-3001}:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      OGSMT_DB_PATH: /app/data/ogsmt.sqlite
+      OGSMT_STATIC_DIR: /app/apps/web/dist
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3001}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      OGSMT_SEED_DEMO: ${OGSMT_SEED_DEMO:-false}
+      OGSMT_DEMO_PASSWORD: ${OGSMT_DEMO_PASSWORD:-}
+      OGSMT_ALLOW_REGISTRATION: ${OGSMT_ALLOW_REGISTRATION:-false}
+    volumes:
+      - ./data:/app/data

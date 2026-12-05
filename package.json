@@ -1,0 +1,21 @@
+{
+  "name": "ogsmt-platform",
+  "private": true,
+  "version": "0.3.0",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm --filter @ogsmt/web dev",
+    "dev:api": "pnpm --filter @ogsmt/api dev",
+    "dev:all": "pnpm --parallel --filter @ogsmt/api --filter @ogsmt/web dev",
+    "start": "pnpm --filter @ogsmt/api start",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}

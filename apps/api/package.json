@@ -1,0 +1,17 @@
+{
+  "name": "@ogsmt/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch ./src/server.ts",
+    "start": "tsx ./src/server.ts",
+    "provision:admin": "tsx ./src/provision-admin.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ogsmt/domain": "workspace:*"
+  }
+}

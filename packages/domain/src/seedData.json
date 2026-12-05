@@ -1,0 +1,878 @@
+{
+  "health": {
+    "campaign": {
+      "title": "保持健康身体一整年",
+      "purpose": "用一年时间把体重降到健康区间，养成稳定的运动习惯，年底体检不再有指标亮红灯",
+      "source": "2027·集团关键战役",
+      "owner": "陈然（本人）",
+      "deadline": "2027-12-31",
+      "scope": "覆盖饮食、运动、作息三方面，靠可坚持的习惯把体重和体能拉回健康区间",
+      "exclude": "不做节食、断食和高风险运动；不追求短期快速减重",
+      "success": "年底体重稳定在 72kg 上下，每周固定运动已经成了习惯，体检不再有指标亮红灯"
+    },
+    "goals": [
+      {
+        "id": "goal-1",
+        "title": "体重管理",
+        "baseline": "78",
+        "target": "72",
+        "unit": "kg",
+        "deadline": "2027-12-31",
+        "method": "每周一早晨空腹称重，按月取平均值",
+        "dataOwner": "陈然（本人）"
+      },
+      {
+        "id": "goal-2",
+        "title": "运动累计",
+        "baseline": "40",
+        "target": "180",
+        "unit": "小时",
+        "deadline": "2027-12-31",
+        "method": "运动手表记录的中等强度以上时长，按月累计",
+        "dataOwner": "陈然（本人）"
+      }
+    ],
+    "battles": [
+      {
+        "id": "battle-1",
+        "title": "调整饮食结构",
+        "description": "针对晚餐吃得多、常点夜宵，通过定量餐盘和固定晚餐时间控制热量；不节食、不断食",
+        "goalId": "goal-1",
+        "owner": "陈然（本人）",
+        "measure": "每周外卖与夜宵次数",
+        "threshold": "5 次 → ≤1 次/周",
+        "process": "每日饮食打卡完成率",
+        "guarantee": "",
+        "gaps": [
+          {
+            "id": "gap-1",
+            "type": "资源与取舍",
+            "text": "工作日午餐只能吃公司食堂，选择有限",
+            "owner": "公司行政部（食堂）",
+            "agreed": "",
+            "taskId": ""
+          }
+        ],
+        "tasks": [
+          {
+            "id": "task-1",
+            "title": "制定两套一周定量食谱",
+            "pm": "陈然（本人）",
+            "due": "2027-01-20",
+            "deliverable": "两套一周食谱和对应的采购清单",
+            "acceptance": "每餐蛋白质、蔬菜、主食比例符合营养师建议，营养师书面确认",
+            "acceptor": "李敏（营养师）",
+            "stakeholders": [
+              {
+                "name": "林静（家人）",
+                "note": "对齐全家口味和每周采购预算"
+              }
+            ],
+            "collaborators": [
+              {
+                "name": "李敏（营养师）",
+                "note": "审核食谱的营养搭配"
+              }
+            ],
+            "support": [
+              {
+                "name": "社区医院营养门诊",
+                "note": "提供一次体成分检测"
+              }
+            ],
+            "subtasks": [
+              {
+                "id": "task-1-1",
+                "title": "完成一次体成分检测",
+                "pm": "陈然（本人）",
+                "due": "2027-01-10",
+                "deliverable": "体成分检测报告",
+                "acceptance": "报告含体脂率、肌肉量和基础代谢",
+                "acceptor": "李敏（营养师）",
+                "stakeholders": [],
+                "collaborators": [],
+                "support": [
+                  {
+                    "name": "社区医院营养门诊",
+                    "note": "预约检测时段"
+                  }
+                ],
+                "subtasks": []
+              },
+              {
+                "id": "task-1-2",
+                "title": "整理常吃的20道家常菜热量表",
+                "pm": "林静（家人）",
+                "due": "2027-01-15",
+                "deliverable": "20道菜的分量与热量表",
+                "acceptance": "每道菜标注一人份克数和热量",
+                "acceptor": "陈然（本人）",
+                "stakeholders": [],
+                "collaborators": [
+                  {
+                    "name": "陈然（本人）",
+                    "note": "一起称重记录"
+                  }
+                ],
+                "support": [],
+                "subtasks": [
+                  {
+                    "id": "task-1-2-1",
+                    "title": "给厨房配一台食物秤",
+                    "pm": "林静（家人）",
+                    "due": "2027-01-08",
+                    "deliverable": "一台可称到1克的食物秤",
+                    "acceptance": "能去皮称重，误差在2克以内",
+                    "acceptor": "陈然（本人）",
+                    "stakeholders": [],
+                    "collaborators": [],
+                    "support": [],
+                    "subtasks": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "task-2",
+            "title": "戒掉工作日夜宵",
+            "pm": "陈然（本人）",
+            "due": "2027-03-31",
+            "deliverable": "连续8周的夜宵打卡记录",
+            "acceptance": "8周内夜宵每周不超过1次，家人确认记录属实",
+            "acceptor": "林静（家人）",
+            "stakeholders": [
+              {
+                "name": "林静（家人）",
+                "note": "晚上十点后不备零食"
+              }
+            ],
+            "collaborators": [],
+            "support": [
+              {
+                "name": "饮食打卡App",
+                "note": "记录每日加餐"
+              }
+            ],
+            "subtasks": []
+          }
+        ],
+        "handoffs": [
+          {
+            "id": "handoff-1",
+            "team": "家庭厨房",
+            "owner": "林静（家人）",
+            "scope": "负责全家晚餐的时间、采购和做法",
+            "status": "confirmed",
+            "objective": "全家晚餐少油少盐，七点前开饭",
+            "goal": "",
+            "reason": "林静已确认承接晚餐安排",
+            "goals": [
+              {
+                "id": "handoff-1-g1",
+                "title": "每周按时晚餐天数",
+                "baseline": "3",
+                "target": "6",
+                "unit": "天",
+                "deadline": "2027-06-30",
+                "method": "家庭日历上记录七点前开饭的天数",
+                "dataOwner": "林静（家人）"
+              }
+            ],
+            "battles": [
+              {
+                "id": "battle-h1-1",
+                "title": "固定采购与备餐节奏",
+                "description": "针对工作日临时点外卖，通过周日集中采购和半成品备餐保证按时开饭",
+                "goalId": "handoff-1-g1",
+                "owner": "林静（家人）",
+                "measure": "采购清单执行率",
+                "threshold": "≥90%",
+                "process": "",
+                "guarantee": "clear",
+                "gaps": [],
+                "tasks": [
+                  {
+                    "id": "task-h1-1",
+                    "title": "建立周日采购清单模板",
+                    "pm": "林静（家人）",
+                    "due": "2027-01-31",
+                    "deliverable": "一份可重复使用的采购清单模板",
+                    "acceptance": "覆盖一周三餐食材，连续4周照单采购",
+                    "acceptor": "陈然（本人）",
+                    "stakeholders": [],
+                    "collaborators": [],
+                    "support": [],
+                    "subtasks": []
+                  }
+                ],
+                "handoffs": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "battle-2",
+        "title": "规律作息，减少压力性进食",
+        "description": "针对熬夜后容易加餐，通过固定入睡时间和睡前不刷手机，降低夜间进食冲动",
+        "goalId": "goal-1",
+        "owner": "陈然（本人）",
+        "measure": "每周23点前入睡天数",
+        "threshold": "2 天 → ≥5 天/周",
+        "process": "",
+        "guarantee": "clear",
+        "gaps": [],
+        "tasks": [
+          {
+            "id": "task-3",
+            "title": "设置睡前一小时不看屏幕",
+            "pm": "陈然（本人）",
+            "due": "2027-02-28",
+            "deliverable": "手机开启睡前专注模式并坚持4周",
+            "acceptance": "屏幕使用记录显示23点后使用不超过10分钟",
+            "acceptor": "林静（家人）",
+            "stakeholders": [
+              {
+                "name": "林静（家人）",
+                "note": "一起执行卧室不放手机"
+              }
+            ],
+            "collaborators": [],
+            "support": [],
+            "subtasks": []
+          }
+        ],
+        "handoffs": []
+      },
+      {
+        "id": "battle-3",
+        "title": "建立每周固定运动节奏",
+        "description": "针对运动想起来才做，通过加入社区跑团、固定周二周四晚跑，让运动变成日程",
+        "goalId": "goal-2",
+        "owner": "陈然（本人）",
+        "measure": "每周运动天数",
+        "threshold": "1 天 → ≥4 天/周",
+        "process": "每周中等强度运动≥3.5小时",
+        "guarantee": "",
+        "gaps": [
+          {
+            "id": "gap-2",
+            "type": "能力与人",
+            "text": "膝盖有旧伤，加跑量前需要专业评估",
+            "owner": "社区医院康复科",
+            "agreed": "yes",
+            "taskId": "task-6"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "task-4",
+            "title": "报名社区跑团并完成新手课",
+            "pm": "陈然（本人）",
+            "due": "2027-02-28",
+            "deliverable": "跑团新手课结业记录",
+            "acceptance": "完成8次新手课，教练确认跑姿合格",
+            "acceptor": "王磊（跑团教练）",
+            "stakeholders": [],
+            "collaborators": [
+              {
+                "name": "王磊（跑团教练）",
+                "note": "安排新手课和跑姿纠正"
+              }
+            ],
+            "support": [
+              {
+                "name": "社区体育中心",
+                "note": "提供夜间跑道"
+              }
+            ],
+            "subtasks": []
+          },
+          {
+            "id": "task-5",
+            "title": "每周二、四晚固定跑步",
+            "pm": "陈然（本人）",
+            "due": "2027-06-30",
+            "deliverable": "半年跑步记录",
+            "acceptance": "每周至少2次，每次不少于40分钟",
+            "acceptor": "王磊（跑团教练）",
+            "stakeholders": [
+              {
+                "name": "林静（家人）",
+                "note": "这两晚负责接孩子"
+              }
+            ],
+            "collaborators": [],
+            "support": [],
+            "subtasks": []
+          },
+          {
+            "id": "task-6",
+            "title": "完成一次膝关节康复评估",
+            "pm": "陈然（本人）",
+            "due": "2027-01-31",
+            "deliverable": "康复科评估报告和训练建议",
+            "acceptance": "报告明确可承受的跑量上限",
+            "acceptor": "张医生（社区医院康复科）",
+            "stakeholders": [],
+            "collaborators": [],
+            "support": [
+              {
+                "name": "社区医院康复科",
+                "note": "提供评估和康复动作指导"
+              }
+            ],
+            "subtasks": []
+          }
+        ],
+        "handoffs": [
+          {
+            "id": "handoff-2",
+            "team": "社区跑团",
+            "owner": "王磊（跑团教练）",
+            "scope": "负责新手训练计划和每周带跑",
+            "status": "submitted",
+            "objective": "带新手在半年内跑完10公里",
+            "goal": "",
+            "reason": "王教练已提交训练目标，等待确认",
+            "goals": [
+              {
+                "id": "handoff-2-g1",
+                "title": "单次连续跑步距离",
+                "baseline": "3",
+                "target": "10",
+                "unit": "公里",
+                "deadline": "2027-06-30",
+                "method": "跑团月度测试中不停歇跑完的距离",
+                "dataOwner": "王磊（跑团教练）"
+              }
+            ],
+            "battles": [
+              {
+                "id": "battle-h2-1",
+                "title": "新手分级训练",
+                "description": "针对新手容易受伤和中途放弃，按体能分组、每周递增跑量不超过10%",
+                "goalId": "handoff-2-g1",
+                "owner": "王磊（跑团教练）",
+                "measure": "训练出勤率",
+                "threshold": "≥80%",
+                "process": "",
+                "guarantee": "clear",
+                "gaps": [],
+                "tasks": [
+                  {
+                    "id": "task-h2-1",
+                    "title": "制定12周新手训练表",
+                    "pm": "王磊（跑团教练）",
+                    "due": "2027-03-15",
+                    "deliverable": "12周分级训练表",
+                    "acceptance": "每周跑量递增不超过10%，含恢复周",
+                    "acceptor": "陈然（本人）",
+                    "stakeholders": [],
+                    "collaborators": [],
+                    "support": [],
+                    "subtasks": []
+                  }
+                ],
+                "handoffs": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "battle-4",
+        "title": "把运动嵌进通勤和工作日",
+        "description": "针对久坐、日常活动量太低，把通勤和午休变成活动时间；不额外占用晚上",
+        "goalId": "goal-2",
+        "owner": "陈然（本人）",
+        "measure": "日均步数",
+        "threshold": "4000 步 → ≥8000 步",
+        "process": "",
+        "guarantee": "",
+        "gaps": [
+          {
+            "id": "gap-3",
+            "type": "前提与依赖",
+            "text": "骑车通勤需要公司开放淋浴间",
+            "owner": "公司行政部",
+            "agreed": "",
+            "taskId": ""
+          }
+        ],
+        "tasks": [
+          {
+            "id": "task-7",
+            "title": "改为每周三天骑车通勤",
+            "pm": "陈然（本人）",
+            "due": "2027-04-30",
+            "deliverable": "连续8周的骑行通勤记录",
+            "acceptance": "每周至少3天，单程不少于20分钟",
+            "acceptor": "",
+            "stakeholders": [],
+            "collaborators": [],
+            "support": [
+              {
+                "name": "公司行政部",
+                "note": "开放车棚和淋浴间"
+              }
+            ],
+            "subtasks": []
+          },
+          {
+            "id": "task-8",
+            "title": "午休后步行20分钟",
+            "pm": "陈然（本人）",
+            "due": "2027-03-31",
+            "deliverable": "午间步行打卡记录",
+            "acceptance": "工作日完成率不低于80%",
+            "acceptor": "林静（家人）",
+            "stakeholders": [],
+            "collaborators": [],
+            "support": [],
+            "subtasks": []
+          }
+        ],
+        "handoffs": []
+      }
+    ]
+  },
+  "travel": {
+    "campaign": {
+      "title": "走遍中国看大好河山",
+      "purpose": "用一年时间，周末特种兵式打卡20个目的地，节假日深度走3个宝藏地，把看过的风景变成全家的共同记忆",
+      "source": "2027·集团关键战役",
+      "owner": "陈然（本人）",
+      "deadline": "2027-12-31",
+      "scope": "周末以高铁 3 小时圈为半径打卡目的地；节假日挑宝藏地深度游，每地至少住 4 天",
+      "exclude": "不赶景点、不跟团走马观花；不超出全年 5 万元旅行预算",
+      "success": "年底手里有一张 20 个目的地的打卡地图和 3 段完整的深度游记录，全年没有因为赶行程累垮"
+    },
+    "goals": [
+      {
+        "id": "goal-1",
+        "title": "周末特种兵打卡目的地",
+        "baseline": "0",
+        "target": "20",
+        "unit": "个",
+        "deadline": "2027-12-31",
+        "method": "当天往返或住一晚、至少游览1个代表性景点记1个，以旅行手账为准",
+        "dataOwner": "陈然（本人）"
+      },
+      {
+        "id": "goal-2",
+        "title": "节假日深度游宝藏地",
+        "baseline": "0",
+        "target": "3",
+        "unit": "个",
+        "deadline": "2027-10-31",
+        "method": "每地停留不少于4天、走完一条当地人推荐的深度路线记1个",
+        "dataOwner": "林静（家人）"
+      }
+    ],
+    "battles": [
+      {
+        "id": "battle-1",
+        "title": "排出高铁3小时圈的全年打卡清单",
+        "description": "针对周末临时起意、常常因为没想好去哪而作罢，提前一次性排好全年清单和季节；不追网红地，按最佳季节排",
+        "goalId": "goal-1",
+        "owner": "陈然（本人）",
+        "measure": "已锁定的打卡目的地",
+        "threshold": "0 个 → 24 个（含4个备选）",
+        "process": "每月实际出行次数",
+        "guarantee": "clear",
+        "gaps": [],
+        "tasks": [
+          {
+            "id": "task-1",
+            "title": "列出高铁3小时内的30个候选目的地",
+            "pm": "陈然（本人）",
+            "due": "2027-01-31",
+            "deliverable": "候选清单，含车程、最佳季节和单次预算",
+            "acceptance": "每个候选都标注车程不超过3小时和最佳季节，家人确认可去",
+            "acceptor": "林静（家人）",
+            "stakeholders": [
+              {
+                "name": "林静（家人）",
+                "note": "一起筛选全家都想去的地方"
+              }
+            ],
+            "collaborators": [],
+            "support": [
+              {
+                "name": "12306 与地图App",
+                "note": "查车程和车次"
+              }
+            ],
+            "subtasks": [
+              {
+                "id": "task-1-1",
+                "title": "按季节排出全年打卡日历",
+                "pm": "林静（家人）",
+                "due": "2027-01-25",
+                "deliverable": "全年52个周末的打卡日历",
+                "acceptance": "每月安排1到2个周末，避开雨季和节假日人流高峰",
+                "acceptor": "陈然（本人）",
+                "stakeholders": [],
+                "collaborators": [],
+                "support": [],
+                "subtasks": [
+                  {
+                    "id": "task-1-1-1",
+                    "title": "标出全年不能出行的周末",
+                    "pm": "林静（家人）",
+                    "due": "2027-01-20",
+                    "deliverable": "一份标注了家庭安排和加班的周末清单",
+                    "acceptance": "和双方工作日历核对过",
+                    "acceptor": "陈然（本人）",
+                    "stakeholders": [],
+                    "collaborators": [],
+                    "support": [],
+                    "subtasks": []
+                  }
+                ]
+              },
+              {
+                "id": "task-1-2",
+                "title": "给每个目的地写一行必看清单",
+                "pm": "陈然（本人）",
+                "due": "2027-01-31",
+                "deliverable": "20个目的地的必看清单",
+                "acceptance": "每地不超过3个点，半天能走完",
+                "acceptor": "林静（家人）",
+                "stakeholders": [],
+                "collaborators": [],
+                "support": [],
+                "subtasks": []
+              }
+            ]
+          },
+          {
+            "id": "task-2",
+            "title": "做一份周五晚出发的出行模板",
+            "pm": "陈然（本人）",
+            "due": "2027-02-10",
+            "deliverable": "行李清单、订票提醒和雨天备选方案",
+            "acceptance": "照模板出发3次，没有漏带东西",
+            "acceptor": "林静（家人）",
+            "stakeholders": [],
+            "collaborators": [
+              {
+                "name": "林静（家人）",
+                "note": "补充家人的行李清单"
+              }
+            ],
+            "support": [],
+            "subtasks": []
+          }
+        ],
+        "handoffs": []
+      },
+      {
+        "id": "battle-2",
+        "title": "控住周末出行的时间和花费",
+        "description": "针对特种兵出行容易超预算、把人累垮，给每次出行设预算和体力上限；不连续两周出行",
+        "goalId": "goal-1",
+        "owner": "陈然（本人）",
+        "measure": "单次周末出行花费",
+        "threshold": "约 2500 元 → ≤1500 元",
+        "process": "每次出行后的疲劳自评",
+        "guarantee": "",
+        "gaps": [
+          {
+            "id": "gap-1",
+            "type": "权责与节奏",
+            "text": "每月最多空出两个周末，要和家里其他安排错开",
+            "owner": "林静（家人）",
+            "agreed": "yes",
+            "taskId": "task-5"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "task-3",
+            "title": "开通常用车次候补和连锁酒店会员",
+            "pm": "陈然（本人）",
+            "due": "2027-01-31",
+            "deliverable": "候补提醒和两家酒店会员",
+            "acceptance": "订票和订房都能在10分钟内完成",
+            "acceptor": "林静（家人）",
+            "stakeholders": [],
+            "collaborators": [],
+            "support": [
+              {
+                "name": "信用卡积分",
+                "note": "兑换酒店和车票"
+              }
+            ],
+            "subtasks": []
+          },
+          {
+            "id": "task-4",
+            "title": "每月复盘一次出行花费",
+            "pm": "林静（家人）",
+            "due": "2027-12-31",
+            "deliverable": "每月一页的花费复盘表",
+            "acceptance": "列出超支项并给出下月调整",
+            "acceptor": "陈然（本人）",
+            "stakeholders": [],
+            "collaborators": [],
+            "support": [],
+            "subtasks": []
+          },
+          {
+            "id": "task-5",
+            "title": "和家人排定全年可出行的周末",
+            "pm": "林静（家人）",
+            "due": "2027-01-20",
+            "deliverable": "全家确认的可出行周末清单",
+            "acceptance": "每月不超过两个周末，家人逐一确认",
+            "acceptor": "陈然（本人）",
+            "stakeholders": [
+              {
+                "name": "陈然（本人）",
+                "note": "同步自己的出差安排"
+              }
+            ],
+            "collaborators": [],
+            "support": [],
+            "subtasks": []
+          }
+        ],
+        "handoffs": []
+      },
+      {
+        "id": "battle-3",
+        "title": "选定三个宝藏地并做足深度功课",
+        "description": "针对节假日只会去热门景区、看人头，提前选好小众但值得的地方，按当地人的路线走；不赶打卡点",
+        "goalId": "goal-2",
+        "owner": "林静（家人）",
+        "measure": "每地深度路线完成度",
+        "threshold": "≥80%",
+        "process": "出发前功课完成度",
+        "guarantee": "",
+        "gaps": [
+          {
+            "id": "gap-2",
+            "type": "资源与取舍",
+            "text": "暑假伊犁自驾需要连续请假5天",
+            "owner": "高远（直属上级）",
+            "agreed": "",
+            "taskId": ""
+          }
+        ],
+        "tasks": [
+          {
+            "id": "task-6",
+            "title": "选定三个节假日宝藏地",
+            "pm": "林静（家人）",
+            "due": "2027-02-28",
+            "deliverable": "五一、暑假、国庆各一个目的地",
+            "acceptance": "每地有当地人或资深游记推荐的路线，全家投票通过",
+            "acceptor": "陈然（本人）",
+            "stakeholders": [
+              {
+                "name": "陈然（本人）",
+                "note": "确认请假可行"
+              }
+            ],
+            "collaborators": [
+              {
+                "name": "周舟（摄影搭子）",
+                "note": "从拍摄角度给建议"
+              }
+            ],
+            "support": [],
+            "subtasks": []
+          },
+          {
+            "id": "task-7",
+            "title": "为每地准备一份深度路线手册",
+            "pm": "林静（家人）",
+            "due": "2027-08-31",
+            "deliverable": "三份路线手册，每份在出发前一个月完成",
+            "acceptance": "每份含逐日路线、住宿、交通和雨天备选",
+            "acceptor": "陈然（本人）",
+            "stakeholders": [],
+            "collaborators": [],
+            "support": [],
+            "subtasks": [
+              {
+                "id": "task-7-1",
+                "title": "五一：黔东南苗寨路线",
+                "pm": "林静（家人）",
+                "due": "2027-04-15",
+                "deliverable": "黔东南4天路线",
+                "acceptance": "住进寨子，含一次长桌宴",
+                "acceptor": "陈然（本人）",
+                "stakeholders": [],
+                "collaborators": [],
+                "support": [],
+                "subtasks": []
+              },
+              {
+                "id": "task-7-2",
+                "title": "暑假：伊犁河谷自驾路线",
+                "pm": "陈然（本人）",
+                "due": "2027-06-15",
+                "deliverable": "伊犁6天自驾路线",
+                "acceptance": "避开那拉提节假日高峰，含两处牧场住宿",
+                "acceptor": "林静（家人）",
+                "stakeholders": [],
+                "collaborators": [
+                  {
+                    "name": "阿依古丽（伊犁向导）",
+                    "note": "推荐牧场住宿和路况"
+                  }
+                ],
+                "support": [],
+                "subtasks": []
+              },
+              {
+                "id": "task-7-3",
+                "title": "国庆：甘南草原路线",
+                "pm": "林静（家人）",
+                "due": "2027-08-31",
+                "deliverable": "甘南5天路线",
+                "acceptance": "含郎木寺和扎尕那，备好高原反应预案",
+                "acceptor": "陈然（本人）",
+                "stakeholders": [],
+                "collaborators": [],
+                "support": [],
+                "subtasks": []
+              }
+            ]
+          }
+        ],
+        "handoffs": [
+          {
+            "id": "handoff-1",
+            "team": "伊犁本地向导",
+            "owner": "阿依古丽（伊犁向导）",
+            "scope": "负责伊犁河谷自驾段的路线、住宿和当地活动安排",
+            "status": "pending",
+            "objective": "",
+            "goal": "",
+            "reason": "等待向导确认暑假档期",
+            "goals": [],
+            "battles": []
+          }
+        ]
+      },
+      {
+        "id": "battle-4",
+        "title": "把旅程变成全家的共同记忆",
+        "description": "针对照片拍了不看、去过就忘，每次深度游都产出能翻看的东西；不追求器材，重在整理",
+        "goalId": "goal-2",
+        "owner": "陈然（本人）",
+        "measure": "每次深度游的产出",
+        "threshold": "1本相册 + 1篇游记",
+        "process": "",
+        "guarantee": "clear",
+        "gaps": [],
+        "tasks": [
+          {
+            "id": "task-8",
+            "title": "准备一套轻量拍摄装备",
+            "pm": "陈然（本人）",
+            "due": "2027-03-31",
+            "deliverable": "一台相机、一支三脚架和备用电池",
+            "acceptance": "总重不超过1.5公斤",
+            "acceptor": "周舟（摄影搭子）",
+            "stakeholders": [],
+            "collaborators": [
+              {
+                "name": "周舟（摄影搭子）",
+                "note": "推荐型号并帮忙试拍"
+              }
+            ],
+            "support": [],
+            "subtasks": []
+          },
+          {
+            "id": "task-9",
+            "title": "每次回来两周内出一本相册",
+            "pm": "林静（家人）",
+            "due": "2027-10-31",
+            "deliverable": "三本冲印相册",
+            "acceptance": "每本不少于40页，全家都挑过照片",
+            "acceptor": "陈然（本人）",
+            "stakeholders": [],
+            "collaborators": [],
+            "support": [],
+            "subtasks": []
+          }
+        ],
+        "handoffs": [
+          {
+            "id": "handoff-2",
+            "team": "摄影搭子",
+            "owner": "周舟（摄影搭子）",
+            "scope": "负责三次深度游的拍摄和出片",
+            "status": "confirmed",
+            "objective": "三次深度游，每次出一组能冲印的照片",
+            "goal": "",
+            "reason": "周舟已确认同行两次、远程指导一次",
+            "goals": [
+              {
+                "id": "handoff-2-g1",
+                "title": "每地精选照片",
+                "baseline": "0",
+                "target": "30",
+                "unit": "张",
+                "deadline": "2027-10-20",
+                "method": "冲印前挑出的成片数量",
+                "dataOwner": "周舟（摄影搭子）"
+              }
+            ],
+            "battles": [
+              {
+                "id": "battle-h2-1",
+                "title": "提前踩好拍摄点位",
+                "description": "针对到了现场才找机位、错过光线，出发前就定好日出日落的点位",
+                "goalId": "handoff-2-g1",
+                "owner": "周舟（摄影搭子）",
+                "measure": "提前踩好的机位数",
+                "threshold": "每地 ≥5 个",
+                "process": "",
+                "guarantee": "clear",
+                "gaps": [],
+                "tasks": [
+                  {
+                    "id": "task-h2-1",
+                    "title": "列出每地日出日落机位清单",
+                    "pm": "周舟（摄影搭子）",
+                    "due": "2027-04-20",
+                    "deliverable": "三地机位清单",
+                    "acceptance": "每个机位标注时间、方位和到达方式",
+                    "acceptor": "陈然（本人）",
+                    "stakeholders": [],
+                    "collaborators": [],
+                    "support": [],
+                    "subtasks": []
+                  }
+                ],
+                "handoffs": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "finance": {
+    "campaign": {
+      "title": "家庭财务提质优化",
+      "purpose": "理清家庭收支和资产结构，让每一笔钱都有去处，抗风险能力和长期储备一起提升",
+      "source": "2027·集团关键战役",
+      "owner": "陈然（本人）",
+      "deadline": "2027-12-31",
+      "scope": "覆盖日常收支、应急储备、保险保障和长期储蓄四块",
+      "exclude": "不碰高风险投机，不为追求收益牺牲家里的流动性",
+      "success": "每月都有稳定结余，应急金够 6 个月开销，保险缺口补齐，长期储蓄按计划自动转入"
+    },
+    "goals": [],
+    "battles": []
+  }
+}

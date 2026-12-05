@@ -1,0 +1,125 @@
+/* Goal cards use shared rows so records with optional progress or notes keep the
+   same vertical rhythm. The fallback keeps the slots stable on browsers without
+   subgrid support. */
+.exec-wrap .exec-goal-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: stretch;
+}
+
+.exec-wrap .exec-goal-cards.exec-goal-single {
+  grid-template-columns: minmax(0, 560px);
+}
+
+.exec-wrap .exec-goal-card {
+  min-width: 0;
+  grid-template-rows: minmax(0, auto) minmax(0, auto) minmax(6px, auto) minmax(0, auto) minmax(32px, auto);
+  align-content: start;
+}
+
+.exec-wrap .exec-goal-card-head,
+.exec-wrap .exec-goal-figures,
+.exec-wrap .exec-goal-progress,
+.exec-wrap .exec-goal-foot,
+.exec-wrap .exec-goal-card-note {
+  min-width: 0;
+}
+
+.exec-wrap .exec-goal-card-head {
+  grid-row: 1;
+  align-items: flex-start;
+}
+
+.exec-wrap .exec-goal-card-head strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.exec-wrap .exec-goal-card-head .node-tag,
+.exec-wrap .exec-goal-card-head .chip,
+.exec-wrap .exec-goal-card-head .button {
+  margin-top: 1px;
+}
+
+.exec-wrap .exec-goal-figures {
+  display: grid;
+  grid-row: 2;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: baseline;
+  gap: 6px 14px;
+}
+
+.exec-wrap .exec-goal-figures > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.exec-wrap .exec-goal-figures .exec-actual {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+
+.exec-wrap .exec-goal-progress {
+  display: flex;
+  grid-row: 3;
+  align-items: center;
+  min-height: 6px;
+}
+
+.exec-wrap .exec-goal-progress .exec-bar {
+  width: 100%;
+}
+
+.exec-wrap .exec-goal-foot {
+  grid-row: 4;
+  align-content: start;
+  grid-template-rows: repeat(2, minmax(0, auto));
+  line-height: 1.5;
+}
+
+.exec-wrap .exec-goal-foot span {
+  min-width: 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.exec-wrap .exec-goal-card-note {
+  grid-row: 5;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exec-wrap .exec-goal-card-note-empty {
+  min-height: 32px;
+  visibility: hidden;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .exec-wrap .exec-goal-cards {
+    grid-template-rows: repeat(5, minmax(0, auto));
+  }
+
+  .exec-wrap .exec-goal-card {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-width: 640px) {
+  .exec-wrap .exec-goal-card {
+    padding: 12px;
+  }
+
+  .exec-wrap .exec-goal-figures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .exec-wrap .exec-goal-foot {
+    grid-template-rows: none;
+    gap: 4px;
+  }
+}

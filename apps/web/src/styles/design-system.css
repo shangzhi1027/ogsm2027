@@ -1,0 +1,1100 @@
+/* =====================================================================
+   OGSM-T 视觉美学升级层（组合设计系统）
+   - Mooncamp：纯白极简浅色骨架、克制留白、双层无噪顶栏与轻卡片
+   - Tability：深松石锚点、高管驾驶舱圆环进度与柔和马卡龙 KPI 预警卡
+   - Vistaly ：柔和点阵画布、语义色小胶囊与圆角分支因果解码树
+   - Linear  ：去边框精密树形列表、1px 细连接线、等宽数字与微状态点
+   ===================================================================== */
+
+:root {
+  /* 单一微冷中性灰阶（禁止冷暖灰混用） */
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #f1f5f9;
+  --border: #e6eaf0;
+  --border-strong: #cfd7e3;
+
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+
+  /* 品牌与交互色（低侵略性、克制饱和度） */
+  --o: #0f5c54;
+  --o-deep: #0b4640;
+  --o-soft: #eaf6f3;
+  --o-line: #b7dfd7;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eef4ff;
+
+  --g: #c2410c;
+  --g-soft: #fff4ed;
+  --g-line: #fbd2ba;
+
+  --s: #2563eb;
+  --s-soft: #eef4ff;
+  --s-line: #c7d9ff;
+
+  --lower: #6d4aff;
+  --lower-soft: #f4f1ff;
+  --lower-line: #d7ccff;
+
+  /* 语义状态（Tability 柔和浅底 + 高对比深字） */
+  --ok: #0a7b50;
+  --ok-soft: #ebf9f2;
+  --ok-line: #bce8d2;
+
+  --warn: #9a5b00;
+  --warn-soft: #fff8e7;
+  --warn-line: #f7dda1;
+
+  --danger: #c42b23;
+  --danger-soft: #fef1f0;
+  --danger-line: #f8cbc8;
+
+  /* 层级圆角与统一顶部光源带色阴影 */
+  --radius-lg: 14px;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --topbar: 54px;
+  --sticky-h: 54px;
+  --shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 1px 1px rgb(15 23 42 / 2%);
+  --shadow-hover: 0 6px 16px -4px rgb(15 23 42 / 8%), 0 2px 5px -2px rgb(15 23 42 / 4%);
+  --shadow-pop: 0 18px 40px -10px rgb(15 23 42 / 16%), 0 4px 12px -4px rgb(15 23 42 / 6%);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* 等宽数字全站覆盖 */
+.ceo-kpi b,
+.ceo-goal-figure b,
+.exec-stat b,
+.wb-progress-value,
+.ring-gauge-label,
+.house-beam-value,
+.house-m-value,
+.ob-goal-value,
+.goal-value strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 通用微组件：按钮、语义状态胶囊、节点标、圆环仪表 ---------- */
+.button {
+  border-radius: var(--radius-sm);
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 1px rgb(15 23 42 / 3%);
+  transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease), transform .12s var(--ease);
+}
+.button:active:not(:disabled):not(.is-disabled) { transform: translateY(0.5px) scale(0.988); }
+.button:hover:not(:disabled):not(.is-disabled) {
+  border-color: #b8c4d4;
+  background: var(--surface-2);
+  box-shadow: 0 2px 6px -2px rgb(15 23 42 / 8%);
+}
+.button.primary {
+  background: var(--o);
+  border-color: var(--o);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(15 92 84 / 24%), inset 0 1px 0 rgb(255 255 255 / 14%);
+}
+.button.primary:hover:not(:disabled) {
+  background: var(--o-deep);
+  border-color: var(--o-deep);
+  box-shadow: 0 4px 12px -3px rgb(15 92 84 / 36%);
+}
+.button.quiet,
+.button.icon-button,
+.button.text-link,
+.button.item-trigger,
+.button.issue-link,
+.button.outline-jump {
+  box-shadow: none;
+}
+.button.quiet:hover:not(:disabled),
+.button.icon-button:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: transparent;
+  box-shadow: none;
+}
+.button.present-button {
+  background: var(--o);
+  border-color: var(--o);
+}
+.button.present-button:hover {
+  background: var(--o-deep);
+  border-color: var(--o-deep);
+}
+
+/* Linear / Mooncamp 风格状态微胶囊（内置 5.5px 语义状态点） */
+.chip {
+  gap: 5px;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.chip::before {
+  content: "";
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+  opacity: 0.85;
+}
+.chip.green { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-line); }
+.chip.amber { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-line); }
+.chip.red { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-line); }
+.chip.blue { color: var(--accent); background: var(--accent-soft); border-color: var(--s-line); }
+.chip.neutral { color: var(--text-2); background: var(--surface-3); border-color: var(--border); }
+.chip.neutral::before { opacity: 0.45; }
+
+/* Vistaly 风格语义层级小标签 */
+.node-tag {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Tability 风格 SVG 圆环仪表 */
+.ring-gauge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.ring-gauge svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+.ring-gauge-track {
+  fill: none;
+  stroke: rgb(15 23 42 / 8%);
+}
+.ring-gauge-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s var(--ease);
+}
+.ring-gauge[data-tone="green"] .ring-gauge-fill { stroke: var(--ok); }
+.ring-gauge[data-tone="amber"] .ring-gauge-fill { stroke: #d97706; }
+.ring-gauge[data-tone="red"] .ring-gauge-fill { stroke: var(--danger); }
+.ring-gauge[data-tone="blue"] .ring-gauge-fill { stroke: var(--accent); }
+.ring-gauge[data-tone="neutral"] .ring-gauge-fill { stroke: var(--border-strong); }
+.ring-gauge-label {
+  position: absolute;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.ring-gauge[data-tone="red"] .ring-gauge-label { color: var(--danger); }
+.ring-gauge[data-tone="green"] .ring-gauge-label { color: var(--ok); }
+.ring-gauge[data-tone="amber"] .ring-gauge-label { color: var(--warn); }
+
+/* ---------- TopBar（Mooncamp 极简透亮 + Tability 稳重锚点） ---------- */
+.topbar {
+  background: rgb(255 255 255 / 90%);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgb(15 23 42 / 3%);
+}
+.topbar .product-mark {
+  background: linear-gradient(145deg, #14746a 0%, #0b4640 100%);
+  box-shadow: 0 2px 6px -1px rgb(15 92 84 / 35%), inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+.topbar .product-name {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.topbar .mode-switch {
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-3);
+  border: 1px solid rgb(15 23 42 / 5%);
+}
+.topbar .mode-tab {
+  min-height: 30px;
+  padding: 4px 14px;
+  border-radius: 7px;
+  color: var(--text-2);
+  font-weight: 500;
+  transition: background .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease);
+}
+.topbar .mode-tab:hover {
+  color: var(--text);
+  background: rgb(255 255 255 / 60%);
+}
+.topbar .mode-tab[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--o);
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 10%), 0 0 0 1px rgb(15 23 42 / 4%);
+}
+.topbar-button {
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.topbar-button:hover {
+  background: var(--surface-3);
+  border-color: var(--border);
+}
+.topbar-more > summary[data-active-view="true"] {
+  background: var(--o-soft);
+  border-color: var(--o-line);
+  color: var(--o);
+  font-weight: 600;
+}
+.topbar-more-menu {
+  border-radius: 12px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+}
+.topbar-menu-item {
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-weight: 500;
+  transition: background .12s var(--ease), color .12s var(--ease);
+}
+.topbar-menu-item:hover {
+  background: var(--surface-2);
+  color: var(--o);
+}
+.topbar-menu-item[aria-current="page"] {
+  background: var(--o-soft);
+  color: var(--o);
+}
+.user-pill {
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-weight: 500;
+}
+.user-pill:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+/* ---------- Sidebar（Mooncamp 留白大纲 + Linear 1px 树连接线） ---------- */
+.sidebar {
+  background: #fbfcfd;
+  border-right: 1px solid var(--border);
+  padding: 18px 14px 28px;
+}
+.side-title {
+  margin: 0 8px 4px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  text-transform: uppercase;
+}
+.side-o {
+  border-radius: 9px;
+  padding: 9px 10px;
+  transition: background .14s var(--ease), box-shadow .14s var(--ease);
+}
+.side-o-tag {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #14746a 0%, #0b4640 100%);
+  font-size: 12px;
+}
+.side-o-title {
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.side-skeleton .side-o[aria-current="location"] {
+  background: var(--o-soft);
+  box-shadow: inset 2.5px 0 0 var(--o);
+}
+.side-o-other {
+  border-radius: 8px;
+  padding: 7px 10px;
+  transition: background .14s var(--ease), color .14s var(--ease);
+}
+.side-o-other:hover {
+  background: var(--surface-3);
+}
+.side-o-other .side-o-tag {
+  background: var(--surface-3);
+  color: var(--text-3);
+  border-radius: 6px;
+}
+.side-goal {
+  margin-top: 8px;
+}
+.side-goal-head {
+  border-radius: 7px;
+  padding: 5px 10px;
+  transition: background .14s var(--ease);
+}
+.side-goal-head:hover {
+  background: var(--surface-3);
+}
+.side-g-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--g-soft);
+  color: var(--g);
+}
+.side-g-title {
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+/* Linear 风格 1px 左侧树形引导线 */
+.side-strategies {
+  position: relative;
+  margin-left: 16px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  gap: 2px;
+}
+.side-strategy {
+  position: relative;
+  border-radius: 7px;
+  padding: 6px 8px;
+  transition: background .14s var(--ease);
+}
+.side-strategy::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  background: var(--border);
+}
+.side-strategy:hover {
+  background: var(--surface-3);
+}
+.side-skeleton .side-strategy[aria-current="location"] {
+  background: var(--accent-soft);
+  box-shadow: inset 2.5px 0 0 var(--accent);
+}
+/* 去掉笨重锯齿多边形，升级为 Vistaly 清爽圆角语义胶囊 */
+.side-s-tag {
+  clip-path: none;
+  min-width: 28px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--s-soft);
+  color: var(--s);
+  border: 1px solid var(--s-line);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.side-skeleton .side-strategy[aria-current="location"] .side-s-tag {
+  background: var(--s);
+  border-color: var(--s);
+  color: #fff;
+}
+.side-s-title {
+  font-size: 13.5px;
+}
+.side-campaign-tools {
+  margin: auto -14px -28px;
+  padding: 12px 14px 16px;
+  background: linear-gradient(180deg, rgb(251 252 253 / 88%) 0%, #fbfcfd 28%);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+}
+.feedback-entry {
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease), transform .12s var(--ease);
+}
+.feedback-entry:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ---------- 视图页头与两级无噪 Tab（Mooncamp） ---------- */
+.page-heading,
+.exec-view-title h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tabs {
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  background: rgb(246 248 250 / 92%);
+  backdrop-filter: blur(8px);
+}
+.tabs .tab {
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-3);
+  transition: color .15s var(--ease), border-color .15s var(--ease);
+}
+.tabs .tab:hover {
+  color: var(--text);
+}
+.tabs .tab.active,
+.tabs .tab[aria-pressed="true"] {
+  color: var(--o);
+  border-bottom-color: var(--o);
+  font-weight: 650;
+}
+
+/* ---------- 战役总览卡（Mooncamp 极轻通透卡片） ---------- */
+.o-brief {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.ob-purpose {
+  background: linear-gradient(135deg, #edf7f4 0%, #f6fbfa 100%);
+  border-bottom: 1px solid var(--o-line);
+  box-shadow: inset 3px 0 0 var(--o);
+}
+.ob-purpose .ob-label {
+  border-radius: 6px;
+  background: var(--o);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+}
+.ob-measure .ob-goal {
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: border-color .16s var(--ease), background .16s var(--ease), box-shadow .16s var(--ease), transform .14s var(--ease);
+}
+.ob-measure .ob-goal:hover {
+  background: var(--surface);
+  border-color: var(--g-line);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+.o-compact {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 14px -8px rgb(15 23 42 / 14%);
+}
+
+/* ---------- 解码地图（Mooncamp 轻白卡 + Vistaly 语义胶囊/点阵画布/柔和分支） ---------- */
+.map-tools {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.map-tool select,
+.map-tool input[type="search"] {
+  border-radius: var(--radius-sm);
+  border-color: var(--border);
+  background: var(--surface-2);
+  transition: border-color .15s var(--ease), background .15s var(--ease);
+}
+.map-tool select:focus,
+.map-tool input[type="search"]:focus {
+  background: var(--surface);
+  border-color: var(--o);
+}
+.map-canvas {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background-color: #f8fafc;
+  background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 36%) 1px, transparent 0);
+  background-size: 22px 22px;
+  box-shadow: inset 0 1px 3px rgb(15 23 42 / 3%);
+}
+/* 柔和圆角分支连线（弱化生硬直角折线） */
+.m-kids::before {
+  border-top: 1.5px solid #cbd5e1;
+}
+.m-kids > .m-item::before {
+  border-top: 1.5px solid #cbd5e1;
+}
+.m-kids > .m-item::after {
+  border-left: 1.5px solid #cbd5e1;
+}
+.m-kids > .m-item:not(:only-child):last-child::before {
+  top: 0;
+  height: 22px;
+  border-top: 0;
+  border-left: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid #cbd5e1;
+  border-bottom-left-radius: 10px;
+}
+.m-kids > .m-item:not(:only-child):last-child::after {
+  display: none;
+}
+.m-kids > .m-item:first-child:not(:only-child)::before {
+  border-top-left-radius: 10px;
+}
+
+/* 地图节点卡片：Mooncamp 极轻白卡 + Vistaly 语义胶囊（告别笨重多边形色块） */
+.m-node {
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color .16s var(--ease), box-shadow .16s var(--ease), transform .14s var(--ease);
+}
+.m-node:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+.m-node[data-kind="campaign"] {
+  background: linear-gradient(180deg, #f0f9f6 0%, #ffffff 42%);
+  border: 1px solid var(--o-line);
+  border-top: 3px solid var(--o);
+}
+.m-node[data-kind="goal"] {
+  background: var(--surface);
+  border: 1px solid var(--g-line);
+  border-top: 3px solid var(--g);
+}
+.m-node[data-kind="goal"] .m-value {
+  color: var(--g);
+}
+.m-node[data-kind="battle"] {
+  width: 260px;
+  padding: 11px 14px;
+  clip-path: none;
+  border: 1px solid var(--s-line);
+  border-left: 3px solid var(--s);
+  border-radius: 11px;
+  background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 36%);
+  box-shadow: var(--shadow);
+}
+.m-node[data-kind="battle"]:hover {
+  border-color: #93b4fb;
+  box-shadow: var(--shadow-hover);
+}
+.m-node[data-kind="battle"][data-state="open"]::after {
+  right: 10px;
+}
+.m-node[data-kind="battle"] .node-tag {
+  background: var(--s-soft);
+  color: var(--s);
+  border: 1px solid var(--s-line);
+}
+.m-node[data-kind="battle"][data-hit="true"] {
+  outline: 2px solid #f0a630;
+  outline-offset: 2px;
+  background: #fff9eb;
+}
+.m-node[data-kind="task"] {
+  border-radius: 10px;
+}
+.m-node[data-kind="task"] .m-head {
+  background: var(--surface-2);
+  border-radius: 10px 10px 0 0;
+}
+.m-node[data-kind="org"] {
+  border-radius: 11px;
+  border: 1px solid var(--lower-line);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px #e2dafd, var(--shadow);
+}
+.m-toggle {
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  transition: background .14s var(--ease), border-color .14s var(--ease), color .14s var(--ease);
+}
+.m-toggle:hover {
+  background: var(--o-soft);
+  border-color: var(--o-line);
+  color: var(--o);
+}
+
+/* ---------- 战略屋（精致咨询海报质感） ---------- */
+.house {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 22px 24px 24px;
+}
+.house-roof {
+  background: linear-gradient(155deg, #136f65 0%, #0a423c 100%);
+  border-radius: 8px 8px 4px 4px;
+}
+.house-beam {
+  border-radius: 9px;
+  background: var(--g-soft);
+  border: 1px solid var(--g-line);
+  box-shadow: inset 0 3px 0 var(--g);
+  transition: background .15s var(--ease), transform .14s var(--ease);
+}
+.house-beam:not([disabled]):hover {
+  background: #ffe8db;
+  transform: translateY(-1px);
+}
+.house-s-head {
+  border-radius: 9px;
+  background: var(--s-soft);
+  border: 1px solid var(--s-line);
+  box-shadow: inset 0 -2px 0 var(--s);
+  transition: background .15s var(--ease);
+}
+.house-s-head:hover {
+  background: #e1ecff;
+}
+.house-cell {
+  border-radius: 9px;
+  border-color: var(--border);
+}
+.house-plinth {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f5c54 0%, #334155 100%);
+}
+
+/* ---------- 战役工作区 & 完整拆解 & 干系人（Linear 去冗余框 + Mooncamp 轻面板） ---------- */
+.work-panel,
+.battle-card,
+.goal-card,
+.brief,
+.responsibility-table-wrap,
+.draft-doc,
+.workload-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.work-table-wrap {
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.work-table thead th,
+.responsibility-table thead th,
+.exec-table thead th {
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border);
+}
+.work-table tbody tr,
+.exec-table tbody tr,
+.responsibility-table tbody tr {
+  transition: background .12s var(--ease);
+}
+.work-table tbody tr:hover,
+.exec-table tbody tr:hover td,
+.responsibility-table tbody tr:hover {
+  background: #f8fafc;
+}
+.work-goal {
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--g);
+}
+.task-tile,
+.handoff-tile {
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: border-color .14s var(--ease), background .14s var(--ease);
+}
+.task-tile:hover,
+.handoff-tile:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+/* ---------- 执行评价页（Tability 柔色 KPI + Linear 精密计分卡） ---------- */
+.exec-stat {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  transition: border-color .16s var(--ease), box-shadow .16s var(--ease), transform .14s var(--ease);
+}
+.exec-stat[data-tone="green"] {
+  background: linear-gradient(180deg, #f3fcf7 0%, #ffffff 100%);
+  border-color: var(--ok-line);
+}
+.exec-stat[data-tone="red"] {
+  background: linear-gradient(180deg, #fff5f4 0%, #ffffff 100%);
+  border-color: var(--danger-line);
+}
+.exec-stat[data-tone="amber"] {
+  background: linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
+  border-color: var(--warn-line);
+}
+.exec-stat[data-tone="blue"] {
+  background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
+  border-color: var(--s-line);
+}
+.exec-goal-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--g);
+  box-shadow: var(--shadow);
+  transition: border-color .16s var(--ease), box-shadow .16s var(--ease);
+}
+.exec-goal-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+.exec-scorecard,
+.exec-strategy {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.exec-bar,
+.exec-taskbar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+.exec-bar i,
+.exec-taskbar i {
+  border-radius: 999px;
+}
+
+/* ---------- 我的工作台（Tability 迷你环形进展 + Linear 清单） ---------- */
+.wb-overview-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  transition: border-color .16s var(--ease), box-shadow .16s var(--ease), background .16s var(--ease), transform .14s var(--ease);
+}
+.wb-overview-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+.wb-overview-card[data-selected="true"],
+.wb-overview-card[aria-pressed="true"] {
+  border-color: var(--o);
+  background: linear-gradient(180deg, #f1faf7 0%, #ffffff 100%);
+  box-shadow: 0 0 0 2px rgb(15 92 84 / 14%), var(--shadow);
+}
+.wb-progress-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 8px;
+}
+.wb-progress-body-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.wb-progress-body-main .wb-progress-metric {
+  margin-block-start: 0;
+}
+.wb-progress-quick {
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.wb-progress-quick.wb-progress-overdue {
+  background: var(--danger-soft);
+  border-color: var(--danger-line);
+}
+.wb-detail .exec-table-wrap {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.people-mode-switch {
+  border-radius: 9px;
+  padding: 3px;
+  background: var(--surface-3);
+  border: 1px solid rgb(15 23 42 / 5%);
+}
+.people-mode-switch .button {
+  border-radius: 7px;
+}
+.people-mode-switch .button.is-active {
+  color: var(--o);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 10%);
+}
+
+/* ---------- 驾驶舱（Tability 柔色 KPI + 圆环仪表 + Mooncamp 战役对比） ---------- */
+.ceo-tile {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  padding: 14px 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color .16s var(--ease), box-shadow .16s var(--ease), transform .14s var(--ease);
+}
+.ceo-tile:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+.ceo-tile[aria-selected="true"] {
+  border-color: var(--o);
+  background: linear-gradient(180deg, #f3faf8 0%, #ffffff 65%);
+  box-shadow: 0 0 0 2px rgb(15 92 84 / 16%), var(--shadow-hover);
+}
+.ceo-tile-health-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  margin-left: auto;
+  background: var(--warn);
+}
+.ceo-tile[data-health="ok"] .ceo-tile-health-dot { background: var(--ok); }
+.ceo-tile[data-health="risk"] .ceo-tile-health-dot { background: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.ceo-tile[data-health="warn"] .ceo-tile-health-dot { background: #d97706; box-shadow: 0 0 0 3px var(--warn-soft); }
+
+.ceo-brief {
+  border-radius: var(--radius-lg);
+  padding: 20px 22px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.ceo-verdict-line {
+  border-radius: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--warn-line);
+  border-left: 3.5px solid #d97706;
+  background: var(--warn-soft);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ceo-verdict-line[data-tone="ok"] {
+  border-color: var(--ok-line);
+  border-left-color: var(--ok);
+  background: var(--ok-soft);
+}
+.ceo-verdict-line[data-tone="risk"] {
+  border-color: var(--danger-line);
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Tability 风格 KPI 柔色卡 + 嵌入式圆环仪表 */
+.ceo-kpi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.ceo-kpi-main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.ceo-kpi-main > span {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ceo-kpi[data-tone="green"] {
+  background: linear-gradient(155deg, #edf9f3 0%, #f8fdfb 100%);
+  border-color: var(--ok-line);
+}
+.ceo-kpi[data-tone="red"] {
+  background: linear-gradient(155deg, #fff1f0 0%, #fff9f9 100%);
+  border-color: var(--danger-line);
+}
+.ceo-kpi[data-tone="amber"] {
+  background: linear-gradient(155deg, #fff8e6 0%, #fffdf5 100%);
+  border-color: var(--warn-line);
+}
+.ceo-kpi[data-tone="blue"] {
+  background: linear-gradient(155deg, #eef4ff 0%, #f8fbff 100%);
+  border-color: var(--s-line);
+}
+.ceo-panel {
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: none;
+  padding: 16px 18px;
+}
+.ceo-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+.ceo-track i {
+  border-radius: 999px;
+}
+.ceo-decision {
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  border-left: 3px solid #d97706;
+  padding: 10px 12px;
+  transition: background .14s var(--ease), border-color .14s var(--ease), transform .12s var(--ease);
+}
+.ceo-decision:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  transform: translateX(1px);
+}
+.ceo-decision[data-rank="high"] {
+  border-left-color: var(--danger);
+}
+
+/* ---------- 四次决定 & 完整拆解 G 标签 ---------- */
+.decision-steps {
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.decision-step {
+  border-radius: 7px;
+  transition: background .14s var(--ease), color .14s var(--ease);
+}
+.decision-step:hover {
+  background: var(--surface-3);
+}
+.decision-step[data-state="pass"] .step-no {
+  background: var(--o);
+}
+.goal-tabs {
+  background: rgb(246 248 250 / 92%);
+  backdrop-filter: blur(8px);
+}
+.goal-tab {
+  border-radius: 9px;
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease), transform .12s var(--ease);
+}
+.goal-tab:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+.goal-tab[aria-selected="true"] {
+  border-color: var(--g);
+  background: linear-gradient(180deg, #fff9f5 0%, #ffffff 100%);
+  box-shadow: inset 0 -2px 0 var(--g), var(--shadow);
+}
+.map-tool .button.primary {
+  background: var(--o-soft);
+  border-color: var(--o-line);
+  color: var(--o);
+  box-shadow: none;
+}
+.map-tool .button.primary:hover {
+  background: #dcf1ec;
+  border-color: var(--o-line);
+  color: var(--o-deep);
+}
+.map-crumbs {
+  border-radius: 9px;
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- 知识库（ContextPage）统一轻盈质感 ---------- */
+.ctx-summary,
+.ctx-stage,
+.ctx-side-card,
+.ctx-filter-bar {
+  border-radius: var(--radius);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+.ctx-event {
+  border-radius: 8px;
+  transition: background .14s var(--ease);
+}
+.ctx-event:hover {
+  background: var(--surface-2);
+}
+
+/* ---------- 抽屉、弹窗与 Toast（精细玻璃遮罩与圆角层次） ---------- */
+.drawer-backdrop,
+.auth-backdrop {
+  background: rgb(15 23 42 / 36%);
+  backdrop-filter: blur(3px);
+}
+.drawer-panel {
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+}
+.auth-card {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+}
+.toast {
+  border-radius: 10px;
+  border-left: 3.5px solid var(--o);
+  box-shadow: var(--shadow-pop);
+}
+.realtime-banner {
+  border-radius: 10px;
+  background: var(--o-soft);
+  border-color: var(--o-line);
+  color: var(--o-deep);
+}
+.conflict-banner {
+  border-radius: 10px;
+}
+
+/* 保持 1280px 窄屏与打印安全 */
+@media (max-width: 1280px) {
+  .ceo-kpi { padding: 12px 14px; gap: 10px; }
+}
+@media print {
+  .m-node, .house, .ceo-brief, .work-panel { box-shadow: none !important; }
+}
